@@ -1,0 +1,32 @@
+package Taxes;
+
+public class Company {
+    private String title;
+    private int debit;
+    private int credit;
+    private TaxSystem taxSystem;
+
+
+    public void setTaxSystem(TaxSystem taxSystem) {
+        this.taxSystem = taxSystem;
+    }
+
+    public Company(String title, TaxSystem taxSystem) {
+        this.title = title;
+        this.taxSystem = taxSystem;
+    }
+
+    public void payTaxes() {
+        int tax = taxSystem.calTaxFor(debit, credit);
+        System.out.println("Компания " + title + " уплатила налог в размере: " + tax + " руб.");
+        debit = credit = 0;
+    }
+
+    public void shiftMoney(int amount) {
+        if (amount > 0) {
+            this.debit += amount;
+        } else {
+            this.credit += Math.abs(amount);
+        }
+    }
+}
